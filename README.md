@@ -20,7 +20,7 @@ Siden opdateres selv, når ændringen er på `main`. Apps vises i samme rækkef�
 ```
 
 `status` er `live`, `beta` eller `coming`. `icon` og `links` kan udelades.
-Skriv ikke hemmelige apps ind på forhånd: er repositoryet offentligt, kan alle læse filen.
+Skriv ikke hemmelige apps ind på forhånd: alt i filen vises på siden.
 
 Kontaktoplysninger står i `content/company.json`, øvrige tekster i `content/text.json`.
 
@@ -28,17 +28,10 @@ Kontaktoplysninger står i `content/company.json`, øvrige tekster i `content/te
 
 `node build.mjs` (Node 22 eller nyere) skriver siden til `dist/`.
 
-## Domæne
+## Udgivelse
 
-1. GitHub: Settings → Pages → Source: "GitHub Actions". Custom domain: `prokrea.dk`.
-2. DNS hos one.com. Rør ikke MX-records, de styrer mail.
+Siden ligger på Cloudflare Workers (statiske filer). Cloudflare er koblet til repositoryet og kører
+`npx wrangler deploy`, hver gang `main` ændres. Opsætningen står i `wrangler.jsonc`, og siden bygges automatisk.
 
-| Type | Navn | Værdi |
-|---|---|---|
-| A | (tomt / prokrea.dk) | 185.199.108.153 |
-| A | (tomt / prokrea.dk) | 185.199.109.153 |
-| A | (tomt / prokrea.dk) | 185.199.110.153 |
-| A | (tomt / prokrea.dk) | 185.199.111.153 |
-| CNAME | www | zibnhsain.github.io |
-
-3. Slå "Enforce HTTPS" til i GitHub Pages, når certifikatet er udstedt.
+`prokrea.dk` og `www.prokrea.dk` tilføjes som Custom Domains på Workeren `prokrea-web`.
+Det kræver, at domænet bruger Cloudflares navneservere.
