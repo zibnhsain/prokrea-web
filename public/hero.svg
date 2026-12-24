@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600">
+<defs><linearGradient id="t" x2="1" y2="1"><stop stop-color="#ff8a6f"/><stop offset="1" stop-color="#f95c4a"/></linearGradient>
+<clipPath id="c"><circle cx="470" cy="250" r="70"/></clipPath></defs>
+<circle cx="330" cy="290" r="270" fill="#075346"/>
+<path d="M60 540H640L600 568H120Z" fill="#00362e"/>
+<!-- arch -->
+<path d="M90 540V400a120 120 0 0 1 240 0V540H265V405a55 55 0 0 0-110 0V540Z" fill="#e6f5c8"/>
+<path d="M210 280a120 120 0 0 1 120 120V540H306V400A120 120 0 0 0 198 280.600Z" fill="#bcd694"/>
+<path d="M155 540V405a55 55 0 0 1 55-55 55 55 0 0 0-37 55V540Z" fill="#a3c07b"/>
+<!-- column block -->
+<rect x="345" y="320" width="250" height="220" fill="#2f9c7f"/><rect x="560" y="320" width="35" height="220" fill="#207a63"/><rect x="345" y="320" width="250" height="9" fill="#58bd9f"/>
+<path d="M380 540a75 75 0 0 1 150 0Z" fill="#00463c"/><path d="M380 540a75 75 0 0 1 75-75 90 90 0 0 0-55 75Z" fill="#00362e"/>
+<!-- ball -->
+<circle cx="470" cy="250" r="70" fill="#e5a52c"/><circle cx="450" cy="236" r="74" fill="#ffc94d" clip-path="url(#c)"/>
+<!-- app tile -->
+<g transform="rotate(-9 220 170)"><rect x="140" y="86" width="190" height="190" rx="44" fill="#c23f33"/><rect x="128" y="78" width="190" height="190" rx="44" fill="url(#t)"/><path d="M172 80h102a42 42 0 0 1 40 30" fill="none" stroke="#ffb7a3" stroke-width="4" stroke-linecap="round"/><path d="M188 228V122h44a36 36 0 0 1 0 72h-15v34z" fill="#fff"/></g>
+</svg>

@@ -1,0 +1,54 @@
+{
+  "da": {
+    "title": "ProKrea – vi udvikler apps",
+    "description": "ProKrea ApS er en dansk tech-virksomhed, der udvikler apps. Her finder du dem, efterhånden som de lanceres.",
+    "skip": "Gå til indhold",
+    "nav": { "apps": "Apps", "about": "Om ProKrea", "contact": "Kontakt" },
+    "otherLang": "English",
+    "h1": "Vi udvikler apps, fra første idé til færdigt produkt",
+    "lead": "ProKrea er en dansk tech-virksomhed. Vi udvikler flere forskellige apps, og du finder dem her på siden, efterhånden som de lanceres.",
+    "cta": "Se vores apps",
+    "appsTitle": "Vores apps",
+    "emptyTitle": "De første apps er på vej",
+    "emptyText": "Vi arbejder på dem nu. Så snart en app er klar, kan du læse om den og hente den her.",
+    "status": { "live": "Klar til brug", "beta": "Beta", "coming": "På vej" },
+    "links": { "appstore": "Hent i App Store", "googleplay": "Hent på Google Play", "web": "Åbn hjemmeside" },
+    "aboutTitle": "Om ProKrea",
+    "about": "ProKrea ApS står bag en række apps til forskellige formål. Det, de har til fælles, er måden, de bliver til på.",
+    "steps": [
+      { "title": "Idé", "text": "Vi begynder med et konkret behov og finder ud af, hvad appen skal kunne, og hvad den kan undvære." },
+      { "title": "Udvikling", "text": "Vi designer, bygger og afprøver appen, indtil den fungerer i praksis." },
+      { "title": "Lancering", "text": "Når appen er klar, udgiver vi den og viser den her på siden." }
+    ],
+    "contactTitle": "Kontakt",
+    "contactText": "Har du spørgsmål til ProKrea eller en af vores apps, er du velkommen til at skrive.",
+    "cvr": "CVR",
+    "privacy": "Siden bruger ikke cookies eller sporing."
+  },
+  "en": {
+    "title": "ProKrea – we build apps",
+    "description": "ProKrea ApS is a Danish tech company that builds apps. You will find them here as they launch.",
+    "skip": "Skip to content",
+    "nav": { "apps": "Apps", "about": "About ProKrea", "contact": "Contact" },
+    "otherLang": "Dansk",
+    "h1": "We build apps, from first idea to finished product",
+    "lead": "ProKrea is a Danish tech company. We are developing several different apps, and you will find them here as they launch.",
+    "cta": "See our apps",
+    "appsTitle": "Our apps",
+    "emptyTitle": "The first apps are on their way",
+    "emptyText": "We are working on them now. As soon as an app is ready, you can read about it and download it here.",
+    "status": { "live": "Available now", "beta": "Beta", "coming": "Coming soon" },
+    "links": { "appstore": "Download on the App Store", "googleplay": "Get it on Google Play", "web": "Open website" },
+    "aboutTitle": "About ProKrea",
+    "about": "ProKrea ApS is behind a range of apps with different purposes. What they share is the way they are made.",
+    "steps": [
+      { "title": "Idea", "text": "We start with a specific need and work out what the app has to do, and what it can do without." },
+      { "title": "Development", "text": "We design, build and test the app until it works in practice." },
+      { "title": "Launch", "text": "When the app is ready, we release it and show it here." }
+    ],
+    "contactTitle": "Contact",
+    "contactText": "If you have a question about ProKrea or one of our apps, you are welcome to write to us.",
+    "cvr": "Company reg. no. (CVR)",
+    "privacy": "This site uses no cookies or tracking."
+  }
+}
