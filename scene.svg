@@ -1,0 +1,22 @@
+<svg class="scene" viewBox="0 20 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<rect class="sky" width="1200" height="540"/>
+<circle class="sun" cx="455" cy="150" r="58" fill="#fff" opacity=".75"/>
+<path d="M0 400C150 290 290 300 420 380S720 330 860 350s230-90 340-50V540H0Z" fill="#8fcab0"/>
+<path d="M0 450C120 390 260 380 400 430s560-20 800-60V540H0Z" fill="#4fae90"/>
+<!-- naboer -->
+<path d="M930 470V330a55 55 0 0 1 110 0V470Z" fill="#e6f5c8"/><path d="M985 275a55 55 0 0 1 55 55V470H1022V330A55 55 0 0 0 976 276Z" fill="#bcd694"/><path d="M962 470V350a23 23 0 0 1 46 0V470Z" fill="#00463c"/>
+<rect x="1040" y="380" width="120" height="90" fill="#ff6f59"/><rect x="1140" y="380" width="20" height="90" fill="#c23f33"/><path d="M1068 470a30 30 0 0 1 60 0Z" fill="#7d211a"/><path d="M1040 380a60 60 0 0 1 120 0Z" fill="#ffc94d"/>
+<path d="M0 470H1200V540H0Z" fill="#00463c"/><ellipse cx="620" cy="484" rx="270" ry="11" fill="#00362e"/>
+<!-- skitse -->
+<g class="plan" fill="none" stroke="#00463c" stroke-width="4" stroke-dasharray="11 10" stroke-linecap="round"><path d="M390 470V300a90 90 0 0 1 180 0V470Z"/><path d="M435 470V320a45 45 0 0 1 90 0V470"/><path d="M570 290H810V470H570Z"/><path d="M630 470a60 60 0 0 1 120 0"/><path d="M576 290a56 56 0 0 1 112 0"/><rect x="694" y="174" width="116" height="116" rx="28"/></g>
+<g class="pencil" transform="rotate(38 850 210)"><path d="M836 100h28v130l-14 34-14-34Z" fill="#ffc94d"/><path d="M853 100h11v130l-11 27Z" fill="#e5a52c"/><path d="M836 230h28l-14 34Z" fill="#fff"/><path d="m845 252 5 12 5-12Z" fill="#0b2722"/><path d="M836 100v-12a14 14 0 0 1 28 0v12Z" fill="#ff6f59"/></g>
+<!-- kran -->
+<g class="crane"><path d="M838 470V56h20V470Z" fill="#ffc94d"/><path d="M851 56h7V470h-7Z" fill="#e5a52c"/><path d="M838 110l20 40-20 40 20 40-20 40 20 40-20 40 20 40" fill="none" stroke="#a86e0c" stroke-width="3"/><path d="M590 62H930V78H590Z" fill="#ffc94d"/><path d="M590 73H930v5H590Z" fill="#e5a52c"/><path d="M848 26 640 62M848 26l72 36" stroke="#0b2722" stroke-width="3"/><path d="M841 24h14v40h-14Z" fill="#ffc94d"/><rect x="890" y="78" width="38" height="34" rx="4" fill="#0b2722"/><path d="M752 78V122" stroke="#0b2722" stroke-width="3"/><rect x="740" y="70" width="24" height="12" rx="3" fill="#0b2722"/></g>
+<!-- huset -->
+<g class="body"><path d="M390 470V300a90 90 0 0 1 180 0V470Z" fill="#fff"/><path d="M480 210a90 90 0 0 1 90 90V470H546V300A90 90 0 0 0 468 211Z" fill="#cfe0d6"/><path d="M435 470V320a45 45 0 0 1 90 0V470Z" fill="#00463c"/>
+<path d="M570 290H810V470H570Z" fill="#2f9c7f"/><path d="M780 290h30V470h-30Z" fill="#207a63"/><path d="M570 290H810v8H570Z" fill="#58bd9f"/><path d="M630 470a60 60 0 0 1 120 0Z" fill="#00463c"/></g>
+<g class="done"><path d="M576 290a56 56 0 0 1 112 0Z" fill="#ffc94d"/><path d="M632 234a56 56 0 0 1 56 56H666A56 56 0 0 0 622 235Z" fill="#e5a52c"/><path d="M445 470V320a35 35 0 0 1 70 0V470Z" fill="#ffc94d"/><path d="M445 470V320a35 35 0 0 1 24-33V488Z" fill="#ff6f59"/><circle cx="461" cy="392" r="4" fill="#fff"/><path d="M642 470a48 48 0 0 1 96 0Z" fill="#ffc94d"/><path d="M688 420h5v50h-5Z" fill="#00463c"/></g>
+<g class="roof"><rect x="694" y="174" width="116" height="116" rx="28" fill="#c23f33"/><rect x="694" y="174" width="108" height="116" rx="28" fill="#ff6f59"/><path d="M728 266V200h27a23 23 0 0 1 0 46h-11v20z" fill="#fff"/></g>
+<!-- træer -->
+<g><path d="M352 400h8v76h-8Z" fill="#0b2722"/><circle cx="356" cy="382" r="36" fill="#00614f"/><path d="M356 346a36 36 0 0 1 0 72 50 50 0 0 0 0-72Z" fill="#00463c"/><path d="M880 424h7v52h-7Z" fill="#0b2722"/><circle cx="883" cy="410" r="25" fill="#00614f"/><path d="M883 385a25 25 0 0 1 0 50 36 36 0 0 0 0-50Z" fill="#00463c"/></g>
+</svg>

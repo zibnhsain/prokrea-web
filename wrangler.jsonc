@@ -3,7 +3,7 @@
   "name": "prokrea-web",
   "compatibility_date": "2026-12-01",
   // Bygger dist/ ved hver udgivelse, så Cloudflare ikke skal have en særskilt build-kommando
-  "build": { "command": "node build.mjs", "watch_dir": ["content", "public", "build.mjs"] },
+  "build": { "command": "node build.mjs", "watch_dir": ["content", "public", "build.mjs", "scene.svg"] },
   "assets": { "directory": "./dist" },
   "workers_dev": true,
   // Kræver proxied DNS-poster for begge navne i Cloudflare (A-posterne fra one.com; de bliver aldrig ramt)

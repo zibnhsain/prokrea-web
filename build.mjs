@@ -23,20 +23,20 @@ apps.forEach((a, i) => {
 });
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 
-const art = [
-  '<circle cx="42" cy="42" r="40" fill="#ffc94d"/><path d="M42 2a40 40 0 0 1 0 80 52 52 0 0 0 0-80Z" fill="#e5a52c"/>',
-  '<path d="M2 82V42a40 40 0 0 1 80 0V82H60V42a18 18 0 0 0-36 0V82Z" fill="#2f9c7f"/><path d="M42 2a40 40 0 0 1 40 40V82H73V42A40 40 0 0 0 38 2.200Z" fill="#207a63"/>',
-  '<rect x="6" y="6" width="76" height="76" rx="19" fill="#c23f33"/><rect x="2" y="2" width="76" height="76" rx="19" fill="#ff6f59"/><path d="M28 60V20h16a13 13 0 0 1 0 26h-5v14z" fill="#fff"/>'
-];
+// Byggepladsen i toppen. Klasserne styres af det valgte trin i style.css
+const scene = readFileSync(`${root}/scene.svg`, 'utf8');
+const mark = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#ff6f59"/><path d="M20 50V14h15a12 12 0 0 1 0 24h-5v12z" fill="#fff"/></svg>';
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function page(lang) {
   const t = text[lang], up = lang === 'da' ? '' : '../', other = lang === 'da' ? 'en' : 'da';
-  const card = a => `<li class="app">${a.icon ? `<img src="${up}icons/${esc(a.icon)}" alt="" width="112" height="112" loading="lazy">` : `<span class="ph" aria-hidden="true">${esc(a.name[0])}</span>`}
-<div><h3>${esc(a.name)}</h3><p class="status">${esc(t.status[a.status])}</p><p>${esc(a.description[lang])}</p>
-<div class="links">${STORES.filter(k => a.links?.[k]).map(k => `<a href="${esc(a.links[k])}" aria-label="${esc(`${a.name}: ${t.links[k]}`)}">${esc(t.links[k])}</a>`).join('')}</div></div></li>`;
-  const list = apps.length ? `<ul class="apps">${apps.map(card).join('\n')}</ul>`
-    : `<div class="empty"><div class="slot" aria-hidden="true"></div><div><h3>${esc(t.emptyTitle)}</h3><p>${esc(t.emptyText)}</p></div></div>`;
-  const contact = co.email ? `<h2>${esc(t.contactTitle)}</h2><p>${esc(t.contactText)}</p><a class="mail" href="mailto:${esc(co.email)}">${esc(co.email)}</a><div class="sp"></div>` : '';
+  const card = (a, i) => `<li class="app"><div class="tile c${i % 4}">${a.icon ? `<img src="${up}icons/${esc(a.icon)}" alt="" width="128" height="128" loading="lazy">` : `<span class="ph" aria-hidden="true">${esc(a.name[0])}</span>`}<span class="status">${esc(t.status[a.status])}</span></div>
+<h3>${esc(a.name)}</h3><p>${esc(a.description[lang])}</p>
+<div class="links">${STORES.filter(k => a.links?.[k]).map(k => `<a href="${esc(a.links[k])}" aria-label="${esc(`${a.name}: ${t.links[k]}`)}">${esc(t.links[k])}</a>`).join('')}</div></li>`;
+  // Uden apps i apps.json vises hverken app-sektion eller menupunkt
+  const list = apps.length ? `<section class="in sec" id="apps"><h2>${esc(t.appsTitle)}</h2><ul class="apps">${apps.map(card).join('\n')}</ul></section>` : '';
+  const [goTo, goText] = apps.length ? ['#apps', t.cta] : ['#about', t.ctaAbout];
+  const contact = co.email ? `<div class="contact"><h2>${esc(t.contactTitle)}</h2><p>${esc(t.contactText)}</p><a class="mail" href="mailto:${esc(co.email)}">${esc(co.email)}</a></div>` : '';
   return `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -50,17 +50,21 @@ function page(lang) {
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.description)}">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#00463c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}style.css">
 </head>
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
-<header class="top"><nav class="in bar"><a class="brand" href="./">ProKrea</a><a href="#apps">${esc(t.nav.apps)}</a><a href="#about">${esc(t.nav.about)}</a>${co.email ? `<a href="#contact">${esc(t.nav.contact)}</a>` : ''}<a href="${lang === 'da' ? 'en/' : '../'}" lang="${other}" hreflang="${other}">${esc(t.otherLang)}</a></nav>
-<div class="in hero"><div><h1>${esc(t.h1)}</h1><p>${esc(t.lead)}</p><a class="btn" href="#apps">${esc(t.cta)}</a></div><img src="${up}hero.svg" alt="" width="640" height="600"></div></header>
+<header class="top"><div class="in bar"><a class="brand" href="./">${mark}ProKrea</a>
+<nav>${apps.length ? `<a href="#apps">${esc(t.nav.apps)}</a>` : ''}<a href="#about">${esc(t.nav.about)}</a>${co.email ? `<a href="#contact">${esc(t.nav.contact)}</a>` : ''}</nav>
+<a class="lang" href="${lang === 'da' ? 'en/' : '../'}" lang="${other}" hreflang="${other}">${esc(t.otherLang)}</a></div></header>
 <main id="main">
-<section class="sec" id="apps"><div class="in"><h2>${esc(t.appsTitle)}</h2>${list}</div></section>
-<section class="sec about" id="about"><div class="in"><h2>${esc(t.aboutTitle)}</h2><p class="intro">${esc(t.about)}</p><ol class="steps">${t.steps.map((s, i) => `<li><svg viewBox="0 0 84 84" aria-hidden="true">${art[i]}</svg><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></li>`).join('')}</ol></div></section>
+<section class="in hero"><h1>${esc(t.h1)}</h1><p class="lead">${esc(t.lead)}</p>
+<div class="pill"><fieldset><legend>${esc(t.stepsLabel)}</legend>${t.steps.map((s, i) => `<label><input type="radio" name="step" id="step${i + 1}"${i === 1 ? ' checked' : ''}><b>${esc(s.title)}</b><span>${esc(s.short)}</span></label>`).join('')}</fieldset><a class="go" href="${goTo}" aria-label="${esc(goText)}" title="${esc(goText)}">${arrow}</a></div>
+<div class="stage">${scene}<div class="note">${t.steps.map((s, i) => `<div class="n${i + 1}"><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div>`).join('')}</div></div></section>
+${list}
+<section class="in sec" id="about"><div class="about"><div><h2>${esc(t.aboutTitle)}</h2><p>${esc(t.about)}</p></div><svg viewBox="0 0 420 300" aria-hidden="true"><path d="M20 300V150a80 80 0 0 1 160 0V300Z" fill="#fff"/><path d="M100 70a80 80 0 0 1 80 80V300H158V150A80 80 0 0 0 89 71Z" fill="#cfe3a8"/><path d="M62 300V165a38 38 0 0 1 76 0V300Z" fill="#00463c"/><path d="M180 180H400V300H180Z" fill="#2f9c7f"/><path d="M372 180h28V300h-28Z" fill="#207a63"/><path d="M225 300a55 55 0 0 1 110 0Z" fill="#00463c"/><path d="M190 180a50 50 0 0 1 100 0Z" fill="#ffc94d"/><path d="M240 130a50 50 0 0 1 50 50H270A50 50 0 0 0 230 131Z" fill="#e5a52c"/><rect x="298" y="82" width="98" height="98" rx="25" fill="#ff6f59"/><path d="M330 159V104h22a19 19 0 0 1 0 38h-8v17z" fill="#fff"/></svg></div></section>
 </main>
 <footer class="end" id="contact"><div class="in">${contact}<div class="foot"><span>${esc(co.name)}</span>${co.address ? `<span>${esc(co.address)}</span>` : ''}${co.cvr ? `<span>${esc(t.cvr)} ${esc(co.cvr)}</span>` : ''}<span>${esc(t.privacy)}</span></div></div></footer>
 </body>

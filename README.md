@@ -6,6 +6,7 @@ Hjemmesiden for ProKrea ApS på dansk (`/`) og engelsk (`/en/`).
 
 Tilføj appen i `content/apps.json`, og læg ikonet (kvadratisk, mindst 256 px) i `public/icons/`.
 Siden opdateres selv, når ændringen er på `main`. Apps vises i samme rækkefølge som i filen.
+Er filen tom (`[]`), er app-sektionen og menupunktet "Apps" skjult.
 
 ```json
 [
@@ -27,7 +28,7 @@ Kontaktoplysninger står i `content/company.json`, øvrige tekster i `content/te
 ## Udvikl lokalt
 
 `npx wrangler dev` (Node 22 eller nyere) viser siden på http://localhost:8787 og bygger den igen, når du gemmer
-en fil i `content/` eller `public/` eller ændrer `build.mjs`. Genindlæs siden for at se ændringen. Intet udgives.
+en fil i `content/` eller `public/` eller ændrer `build.mjs` eller `scene.svg` (tegningen i toppen). Genindlæs siden for at se ændringen. Intet udgives.
 
 ## Byg uden server
 
